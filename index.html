@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L & L Cake Launch — Haripad's Favourite Cake & Bakery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.footer-logo{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+}
+
+.footer-brand .en{
+    display:block;
+    font-weight:600;
+}
+
+.footer-brand .ml{
+    display:block;
+    font-size:13px;
+    opacity:0.8;
+}
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --berry: #B91C1C;
+            --berry-dark: #991B1B;
+            --cream: #FFF7ED;
+            --gold: #F59E0B;
+            --charcoal: #1F2933;
+            --charcoal-soft: #374151;
+            --gray: #6B7280;
+            --gray-light: #F9FAFB;
+            --white: #FFFFFF;
+            --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.08);
+            --shadow-med: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.22);
+            --radius: 16px;
+            --radius-lg: 24px;
+            --serif: 'Playfair Display', Georgia, serif;
+            --sans: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--charcoal);
+            background: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ══════════════════════════════════════
+           PRELOADER
+        ══════════════════════════════════════ */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #0c0202;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .preloader-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            animation: preloaderFadeIn 0.5s ease both;
+        }
+
+        /* Logo SVG mark (cake icon) */
+        .preloader-mark {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--berry) 0%, #7f1d1d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(185, 28, 28, 0.5);
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preloader-mark::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+        }
+
+        .preloader-name {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .preloader-sub {
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: -6px;
+        }
+
+        /* Progress bar */
+        .preloader-bar-wrap {
+            width: 160px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+            animation: preloaderFadeIn 0.5s 0.2s ease both;
+        }
+
+        .preloader-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--berry), var(--gold));
+            border-radius: 2px;
+            animation: preloaderProgress 2s 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .preloader-tagline {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.25);
+            letter-spacing: 0.05em;
+            animation: preloaderFadeIn 0.5s 0.4s ease both;
+        }
+
+        @keyframes preloaderProgress {
+            0% {
+                width: 0%;
+            }
+
+            60% {
+                width: 75%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        @keyframes preloaderFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 24px;
+            background: rgba(255, 255, 255, 0.93);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(185, 28, 28, 0.07);
+            transition: box-shadow 0.3s;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .nav-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1.1;
+            text-decoration: none;
+        }
+
+        .nav-logo .en {
+            font-family: var(--serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--berry);
+            margin-left: .5rem;
+        }
+
+        .nav-logo .ml {
+            font-size: 0.62rem;
+            color: var(--gray);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--charcoal-soft);
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--berry);
+        }
+
+        .nav-cta {
+            background: var(--berry) !important;
+            color: var(--white) !important;
+            padding: 9px 22px;
+            border-radius: 50px;
+            display: flex !important;
+            align-items: center;
+            gap: 7px;
+            transition: background 0.2s, transform 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--berry-dark) !important;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--charcoal);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding: 20px 24px 28px;
+            z-index: 999;
+            box-shadow: var(--shadow-med);
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            text-decoration: none;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu a i {
+            color: var(--berry);
+            width: 18px;
+            text-align: center;
+        }
+
+        .mobile-menu .mob-cta {
+            display: flex;
+            justify-content: center;
+            margin-top: 16px;
+            background: var(--berry);
+            color: var(--white) !important;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            border-bottom: none !important;
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+            padding: 0 24px;
+        }
+
+        .hero-img-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=1600&q=80&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, rgba(8, 2, 2, 0.93) 0%, rgba(18, 4, 4, 0.82) 50%, rgba(10, 3, 3, 0.5) 100%);
+        }
+
+        .hero .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .hero-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 50% 70% at 75% 50%, rgba(185, 28, 28, 0.18) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding-top: 80px;
+            margin-left: 0;
+            text-align: left;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 50px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s 0.1s both;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s 0.2s both;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+            color: rgba(255, 255, 255, 0.62);
+            font-weight: 300;
+            margin-bottom: 36px;
+            max-width: 480px;
+            line-height: 1.75;
+            animation: fadeInUp 0.6s 0.3s both;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s 0.4s both;
+            margin-bottom: 48px;
+        }
+
+        .hero-trust {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s 0.5s both;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .trust-item i {
+            color: var(--gold);
+            font-size: 0.9rem;
+        }
+
+        .trust-divider {
+            width: 1px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.18);
+            align-self: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--berry);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(185, 28, 28, 0.45);
+        }
+
+        .btn-primary:hover {
+            background: var(--berry-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(185, 28, 28, 0.55);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: transparent;
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 88px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--berry);
+            margin-bottom: 12px;
+        }
+
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--berry);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 1rem;
+            color: var(--gray);
+            max-width: 560px;
+            line-height: 1.75;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 72px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-card-main {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            aspect-ratio: 4/3;
+        }
+
+        .about-card-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-stat-card {
+            position: absolute;
+            bottom: -24px;
+            right: -24px;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow-med);
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .about-stat-num {
+            font-family: var(--serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--berry);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .about-stat-label {
+            font-size: 0.78rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .about-rating-card {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            background: var(--charcoal);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-med);
+            color: var(--white);
+        }
+
+        .about-rating-stars {
+            color: var(--gold);
+            font-size: 0.8rem;
+            margin-bottom: 4px;
+            letter-spacing: 2px;
+        }
+
+        .about-rating-num {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .about-rating-sub {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.45);
+            margin-top: 2px;
+        }
+
+        .about-content {
+            padding-top: 20px;
+        }
+
+        .about-text {
+            color: var(--gray);
+            line-height: 1.85;
+            margin-bottom: 16px;
+            font-size: 0.97rem;
+        }
+
+        .about-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 28px;
+        }
+
+        .about-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--white);
+            border: 1px solid rgba(185, 28, 28, 0.14);
+            color: var(--charcoal-soft);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 50px;
+        }
+
+        .about-tag i {
+            color: var(--berry);
+            font-size: 0.75rem;
+        }
+
+        /* MENU */
+        .menu {
+            background: var(--white);
+        }
+
+        .menu-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+            margin-bottom: 36px;
+        }
+
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--gray-light);
+            border: none;
+            border-radius: 50px;
+            padding: 9px 18px;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn i {
+            font-size: 0.78rem;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--berry);
+            color: var(--white);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-med);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.06);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 50px;
+            padding: 4px 10px;
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--berry);
+        }
+
+        .menu-card-body {
+            padding: 18px 20px 22px;
+        }
+
+        .menu-card-name {
+            font-family: var(--serif);
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            margin-bottom: 7px;
+        }
+
+        .menu-card-desc {
+            font-size: 0.82rem;
+            color: var(--gray);
+            line-height: 1.55;
+        }
+
+        /* WHY */
+        .why {
+            background: var(--charcoal);
+            padding: 88px 24px;
+        }
+
+        .why .section-label {
+            color: var(--gold);
+        }
+
+        .why .section-label::before {
+            background: var(--gold);
+        }
+
+        .why .section-title {
+            color: var(--white);
+        }
+
+        .why .section-sub {
+            color: rgba(255, 255, 255, 0.48);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .why-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            transition: background 0.3s, border-color 0.3s, transform 0.3s;
+        }
+
+        .why-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(245, 158, 11, 0.25);
+            transform: translateY(-4px);
+        }
+
+        .why-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(185, 28, 28, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #fca5a5;
+        }
+
+        .why-card:hover .why-icon {
+            background: rgba(185, 28, 28, 0.3);
+        }
+
+        .why-title {
+            font-family: var(--serif);
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .why-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.48);
+            line-height: 1.7;
+        }
+
+        /* REVIEWS */
+        .reviews {
+            background: var(--cream);
+        }
+
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .rating-badge {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .rating-big {
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1;
+        }
+
+        .rating-stars-big {
+            color: var(--gold);
+            font-size: 1rem;
+            margin: 8px 0 6px;
+            letter-spacing: 3px;
+        }
+
+        .rating-count {
+            font-size: 0.82rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-med);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        .review-quote-icon {
+            color: var(--berry);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            opacity: 0.55;
+        }
+
+        .review-text {
+            font-size: 0.92rem;
+            color: var(--charcoal-soft);
+            line-height: 1.75;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .review-platform {
+            font-size: 0.72rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 2px;
+        }
+
+        /* GALLERY */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: 260px 260px;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            transition: background 0.35s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            background: rgba(0, 0, 0, 0.38);
+        }
+
+        .gallery-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ══════════════════════════════════════
+           ORDER / GET IN TOUCH — REDESIGNED
+        ══════════════════════════════════════ */
+        .order {
+            background: var(--white);
+            padding: 0;
+            position: relative;
+        }
+
+        /* Top banner strip */
+        .order-banner {
+            background: linear-gradient(110deg, #B91C1C 0%, #7f1d1d 50%, #1a0505 100%);
+            padding: 80px 24px 120px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .order-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 55% 90% at 20% 50%, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 60% at 85% 30%, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Decorative rings */
+        .order-banner::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .order-banner-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .order-banner .section-label {
+            color: rgba(255, 255, 255, 0.5);
+            justify-content: center;
+        }
+
+        .order-banner .section-label::before {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .order-banner-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 14px;
+        }
+
+        .order-banner-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .order-banner-sub {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.55);
+            line-height: 1.7;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        /* Cards row — floats up over the banner */
+        .order-cards-wrap {
+            max-width: 1200px;
+            margin: -56px auto 0;
+            padding: 0 24px 80px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .order-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .order-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: var(--berry);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .order-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .order-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .order-card-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .order-card:hover .order-card-icon {
+            transform: scale(1.1);
+        }
+
+        .order-card-icon.call {
+            background: #FEE2E2;
+            color: var(--berry);
+        }
+
+        .order-card-icon.wa {
+            background: #DCFCE7;
+            color: #16A34A;
+        }
+
+        .order-card-icon.maps {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .order-card-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 8px;
+        }
+
+        .order-card-title {
+            font-family: var(--serif);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 8px;
+        }
+
+        .order-card-desc {
+            font-size: 0.82rem;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .order-card-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+            color: var(--white);
+            margin-top: auto;
+        }
+
+        .order-card-btn.call {
+            background: var(--berry);
+        }
+
+        .order-card-btn.wa {
+            background: #25D366;
+        }
+
+        .order-card-btn.maps {
+            background: #1D4ED8;
+        }
+
+        .order-card:hover .order-card-btn {
+            opacity: 0.9;
+        }
+
+        /* Info strip below cards */
+        .order-info-strip {
+            background: var(--charcoal);
+            padding: 0 24px 0;
+        }
+
+        .order-info-strip-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+        }
+
+        .order-info-item {
+            padding: 36px 28px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            border-right: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .order-info-item:last-child {
+            border-right: none;
+        }
+
+        .order-info-item-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(185, 28, 28, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fca5a5;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .order-info-item-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 5px;
+        }
+
+        .order-info-item-val {
+            font-size: 0.88rem;
+            color: var(--white);
+            font-weight: 500;
+            line-height: 1.55;
+        }
+
+        .order-info-item-val a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        /* MAP */
+        .map-section iframe {
+            width: 100%;
+            height: 380px;
+            border: none;
+            display: block;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0c0202;
+            color: rgba(255, 255, 255, 0.55);
+            padding: 64px 24px 32px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 44px;
+            margin-bottom: 52px;
+        }
+
+        .footer-brand .en {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .footer-brand .ml {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 24px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.5);
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .social-btn:hover {
+            background: rgba(185, 28, 28, 0.28);
+            border-color: rgba(185, 28, 28, 0.4);
+            color: var(--white);
+        }
+
+        .footer-col-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            font-size: 0.87rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .footer-links a i {
+            font-size: 0.65rem;
+            color: var(--berry);
+            opacity: 0.7;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            line-height: 1.55;
+        }
+
+        .footer-contact-row i {
+            flex-shrink: 0;
+            color: var(--berry);
+            font-size: 0.88rem;
+            margin-top: 3px;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-bottom p {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.22);
+        }
+
+        .footer-gold {
+            color: var(--gold);
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+
+        /* FLOATING CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        .float-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 20px 13px 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-med);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.04);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .float-btn i {
+            font-size: 1rem;
+        }
+
+        .float-whatsapp {
+            background: #25D366;
+            color: var(--white);
+                        padding: 15px;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .float-phone {
+            background: var(--berry);
+            color: var(--white);
+            padding: 15px;
+            border-radius: 50%;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* LOGO IMAGE */
+        .nav-logo img {
+            height: 42px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+
+        .nav-logo:hover img {
+            transform: scale(1.05);
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 960px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 52px;
+            }
+
+            .about-stat-card {
+                bottom: -16px;
+                right: -8px;
+            }
+
+            .about-rating-card {
+                top: -16px;
+                left: -8px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 200px 200px 200px;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+
+            .order-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .order-cards-wrap {
+                margin-top: -32px;
+            }
+
+            .order-info-strip-inner {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .order-info-item {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            }
+
+            .order-info-item:nth-child(2n) {
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            section {
+                padding: 64px 20px;
+            }
+
+            .hero {
+                padding: 0 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .gallery-item,
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+                grid-row: span 1;
+                height: 200px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .float-btn:not(.float-phone) span {
+                display: none;
+            }
+
+            .order-info-strip-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .order-banner {
+                padding: 64px 20px 100px;
+            }
+
+            .order-cards-wrap {
+                padding: 0 20px 64px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ══ PRELOADER ══ -->
+    <div id="preloader">
+        <div class="preloader-logo">
+            <div class="preloader-mark">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <div class="preloader-name">L &amp; L Cake Launch</div>
+            <div class="preloader-sub">Haripad · Kerala</div>
+        </div>
+        <div class="preloader-bar-wrap">
+            <div class="preloader-bar"></div>
+        </div>
+        <div class="preloader-tagline">Making celebrations sweeter</div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="mainNav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#home">
+                <img src="./index_files/logo.png" alt="L & L Cake Launch Logo">
+                <span class="en">L &amp; L Cake Launch</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="tel:+917025685680" class="nav-cta"><i class="fa-solid fa-phone"></i> Order Now</a></li>
+            </ul>
+            <button class="hamburger" onclick="toggleMenu()" id="ham" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" onclick="closeMenu()"><i class="fa-solid fa-circle-info"></i> About</a>
+        <a href="#menu" onclick="closeMenu()"><i class="fa-solid fa-utensils"></i> Our Menu</a>
+        <a href="#reviews" onclick="closeMenu()"><i class="fa-solid fa-star"></i> Reviews</a>
+        <a href="#gallery" onclick="closeMenu()"><i class="fa-solid fa-images"></i> Gallery</a>
+        <a href="#order" onclick="closeMenu()"><i class="fa-solid fa-location-dot"></i> Contact</a>
+        <a href="tel:+917025685680" class="mob-cta"><i class="fa-solid fa-phone"></i> Call to Order</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-img-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-glow"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fa-solid fa-award"></i> Haripad, Kerala's Favourite</div>
+                <h1>Haripad's Favourite<br><em>Cake &amp; Bakery</em> Destination</h1>
+                <p class="hero-sub">Custom celebration cakes, delicious bakery treats, shawarma, and refreshing shakes —
+                    all freshly prepared with love.</p>
+                <div class="hero-btns">
+                    <a href="tel:+917025685680" class="btn-primary"><i class="fa-solid fa-cake-candles"></i> Order a
+                        Cake</a>
+                    <a href="#menu" class="btn-secondary">View Menu <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-trust">
+                    <div class="trust-item"><i class="fa-solid fa-star"></i> 4.1 Rating</div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item"><i class="fa-solid fa-users"></i> 980+ Happy Customers</div>
+                    <div class="trust-divider"></div>
+                    <div class="trust-item"><i class="fa-solid fa-cake-candles"></i> Custom Cakes Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual reveal">
+                    <div class="about-card-main">
+                        <img src="https://scontent.fcok4-1.fna.fbcdn.net/v/t1.6435-9/107372952_115022613605157_292704696473560016_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=06a7ca&_nc_ohc=ql6yovD8v08Q7kNvwGFdFRn&_nc_oc=AdnedBNngXoGlhySlcXM0AgZsd5ZXbjiLAJXkxEb6qUn6RGcRCJfOfygNR5xdqdIrAQ&_nc_zt=23&_nc_ht=scontent.fcok4-1.fna&_nc_gid=MxAikdZM6msUNC9La_4wEQ&_nc_ss=8&oh=00_AfyKqfEhxYYtia2SA3TndaRsQoOY9kp0EMGiw6_b_OWslQ&oe=69DF10C3"
+                            alt="Beautiful custom cake at L & L Cake Launch" loading="lazy">
+                    </div>
+                    <div class="about-rating-card">
+                        <div class="about-rating-stars"><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                                class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+                        <div class="about-rating-num">4.1</div>
+                        <div class="about-rating-sub">Google Rating</div>
+                    </div>
+                    <div class="about-stat-card">
+                        <div class="about-stat-num">980+</div>
+                        <div class="about-stat-label">Happy Customers</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <div class="section-label reveal">Our Story</div>
+                    <h2 class="section-title reveal reveal-delay-1">A Sweet Destination<br><em
+                            style="font-style:italic;color:var(--berry)">in Haripad</em></h2>
+                    <p class="about-text reveal reveal-delay-2">L &amp; L Cake Launch is one of the most loved bakery
+                        destinations in Haripad. Known for its beautifully crafted cakes, delicious shawarma, and
+                        refreshing milkshakes, the shop has become the go-to place for celebrations and quick treats.
+                    </p>
+                    <p class="about-text reveal reveal-delay-2">With hundreds of happy customers and glowing reviews,
+                        the bakery is trusted for its quality, taste, and warm, friendly service. Whether it's a
+                        birthday cake, a quick snack, or a refreshing drink — we deliver a delightful experience every
+                        time.</p>
+                    <div class="about-features reveal reveal-delay-3">
+                        <span class="about-tag"><i class="fa-solid fa-eye"></i> Live Cake Making</span>
+                        <span class="about-tag"><i class="fa-solid fa-chair"></i> Dine-In Available</span>
+                        <span class="about-tag"><i class="fa-solid fa-car-side"></i> Kerbside Pickup</span>
+                        <span class="about-tag"><i class="fa-solid fa-box-open"></i> No-Contact Delivery</span>
+                        <span class="about-tag"><i class="fa-solid fa-pen-ruler"></i> Custom Designs</span>
+                        <span class="about-tag"><i class="fa-regular fa-face-smile"></i> Friendly Staff</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-label reveal">What We Offer</div>
+            <h2 class="section-title reveal reveal-delay-1">Our Delicious <em
+                    style="font-style:italic;color:var(--berry)">Menu</em></h2>
+            <p class="section-sub reveal reveal-delay-2">From custom celebration cakes to crispy shawarmas and
+                refreshing shakes — there's something for everyone.</p>
+            <div class="menu-tabs reveal">
+                <button class="tab-btn active" onclick="filterMenu('all',this)"><i class="fa-solid fa-border-all"></i>
+                    All</button>
+                <button class="tab-btn" onclick="filterMenu('cake',this)"><i class="fa-solid fa-cake-candles"></i>
+                    Cakes</button>
+                <button class="tab-btn" onclick="filterMenu('bakery',this)"><i class="fa-solid fa-bread-slice"></i>
+                    Bakery</button>
+                <button class="tab-btn" onclick="filterMenu('snacks',this)"><i class="fa-solid fa-burger"></i>
+                    Snacks</button>
+                <button class="tab-btn" onclick="filterMenu('drinks',this)"><i
+                        class="fa-solid fa-glass-water-droplet"></i> Drinks</button>
+            </div>
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-card reveal" data-cat="cake">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80&auto=format&fit=crop"
+                            alt="Chocolate Truffle Cake" loading="lazy"><span class="menu-card-badge">Best Seller</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Chocolate Truffle Cake</div>
+                        <div class="menu-card-desc">Rich layers of velvety chocolate ganache — our most loved
+                            celebration cake.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-1" data-cat="cake">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80&auto=format&fit=crop"
+                            alt="Custom Birthday Cake" loading="lazy"><span class="menu-card-badge">Custom Order</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Custom Birthday Cakes</div>
+                        <div class="menu-card-desc">Personalised designs crafted to match your vision — made fresh to
+                            order.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-2" data-cat="cake">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?w=600&q=80&auto=format&fit=crop"
+                            alt="Designer Cake" loading="lazy"><span class="menu-card-badge">Designer</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Designer Cakes</div>
+                        <div class="menu-card-desc">Themed and artistic cakes perfect for any special milestone or
+                            celebration.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-3" data-cat="cake">
+                    <div class="menu-card-img"><img
+                            src="https://cleobuttera.com/wp-content/uploads/2019/03/full-mood-straw-2-700x1050.jpg"
+                            alt="Fresh Cream Cake" loading="lazy"><span class="menu-card-badge">Fresh Cream</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Fresh Cream Cakes</div>
+                        <div class="menu-card-desc">Light and fluffy cakes with fresh whipped cream and seasonal fruits.
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card reveal" data-cat="bakery">
+                    <div class="menu-card-img"><img
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9Oewo78KZK1ctrFhxJbM895vV5oYb9Qr1lA&s"
+                            alt="Bakery Pastries" loading="lazy"><span class="menu-card-badge">Bakery</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Pastries</div>
+                        <div class="menu-card-desc">Freshly baked buttery pastries crafted daily in our live bakery
+                            kitchen.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-1" data-cat="bakery">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=600&q=80&auto=format&fit=crop"
+                            alt="Cutlets and Bakery Snacks" loading="lazy"><span class="menu-card-badge">Bakery</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Cutlets &amp; Bakery Snacks</div>
+                        <div class="menu-card-desc">Crispy golden cutlets and assorted bakery bites — perfect for any
+                            time.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-2" data-cat="snacks">
+                    <div class="menu-card-img"><img
+                            src="https://foxeslovelemons.com/wp-content/uploads/2023/06/Chicken-Shawarma-8.jpg"
+                            alt="Chicken Shawarma" loading="lazy"><span class="menu-card-badge">Popular</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Chicken Shawarma</div>
+                        <div class="menu-card-desc">Loaded with tender grilled chicken, fresh veggies, and our signature
+                            sauce.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-3" data-cat="snacks">
+                    <div class="menu-card-img"><img
+                            src="https://i.pinimg.com/564x/96/c6/03/96c603bf61bb38da37240f16a7b16ebc.jpg"
+                            alt="Plate Shawarma" loading="lazy"><span class="menu-card-badge">Must Try</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Plate Shawarma</div>
+                        <div class="menu-card-desc">Generous plate serving with all the flavours you love — great for
+                            sharing.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal" data-cat="drinks">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600&q=80&auto=format&fit=crop"
+                            alt="KitKat Milkshake" loading="lazy"><span class="menu-card-badge">Fan Favourite</span>
+                    </div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">KitKat Shake</div>
+                        <div class="menu-card-desc">Creamy indulgent milkshake blended with real KitKat — our
+                            bestselling drink.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-1" data-cat="drinks">
+                    <div class="menu-card-img"><img
+                            src="https://www.vegrecipesofindia.com/wp-content/uploads/2024/12/sharjah-shake.jpg"
+                            alt="Mango Shake" loading="lazy"><span class="menu-card-badge">Seasonal</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Sharjah Shake</div>
+                        <div class="menu-card-desc">Sharjah Shake is a famous milkshake from Kerala, especially popular in Kozhikode (Calicut) juice shops.
+                        </div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-2" data-cat="drinks">
+                    <div class="menu-card-img"><img
+                            src="https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600&q=80&auto=format&fit=crop"
+                            alt="Watermelon Juice" loading="lazy"><span class="menu-card-badge">Fresh</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Watermelon Juice</div>
+                        <div class="menu-card-desc">Chilled, freshly squeezed watermelon juice — cool and deeply
+                            refreshing.</div>
+                    </div>
+                </div>
+                <div class="menu-card reveal reveal-delay-3" data-cat="drinks">
+                    <div class="menu-card-img"><img
+                            src="https://assets.clevelandclinic.org/transform/47cdb246-3c9d-4efb-8b3b-1e6b85567a16/Fruit-Juice-155376375-770x533-1_jpg"
+                            alt="Fresh Juices" loading="lazy"><span class="menu-card-badge">Fresh Daily</span></div>
+                    <div class="menu-card-body">
+                        <div class="menu-card-name">Fresh Juices</div>
+                        <div class="menu-card-desc">A variety of seasonal fresh-pressed juices made to order every
+                            single day.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-label reveal">Why Choose Us</div>
+            <h2 class="section-title reveal reveal-delay-1">What Makes Us <em
+                    style="font-style:italic;color:var(--gold)">Special</em></h2>
+            <p class="section-sub reveal reveal-delay-2">We don't just bake cakes — we craft memories. Here's why
+                Haripad loves us.</p>
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-sun"></i></div>
+                    <div class="why-title">Freshly Baked Daily</div>
+                    <div class="why-desc">Every cake, pastry, and treat is prepared fresh every single day — no
+                        shortcuts, only quality and care.</div>
+                </div>
+                <div class="why-card reveal reveal-delay-1">
+                    <div class="why-icon"><i class="fa-solid fa-medal"></i></div>
+                    <div class="why-title">Premium Ingredients</div>
+                    <div class="why-desc">We use only the finest ingredients sourced carefully to ensure every bite is
+                        truly extraordinary.</div>
+                </div>
+                <div class="why-card reveal reveal-delay-2">
+                    <div class="why-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="why-title">Custom Cake Designs</div>
+                    <div class="why-desc">From themed birthday cakes to wedding tiers — we bring your dream cake to life
+                        exactly as you envision.</div>
+                </div>
+                <div class="why-card reveal reveal-delay-3">
+                    <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="why-title">Quick Friendly Service</div>
+                    <div class="why-desc">Our warm team ensures you're served fast with a smile — your time matters as
+                        much as your taste.</div>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon"><i class="fa-solid fa-video"></i></div>
+                    <div class="why-title">Live Cake Making</div>
+                    <div class="why-desc">Watch your cake come alive right before you — a one-of-a-kind experience you
+                        won't find anywhere else.</div>
+                </div>
+                <div class="why-card reveal reveal-delay-1">
+                    <div class="why-icon"><i class="fa-solid fa-house"></i></div>
+                    <div class="why-title">Great Atmosphere</div>
+                    <div class="why-desc">A warm, welcoming space perfectly suited for families, friends, and every
+                        occasion worth celebrating.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <div>
+                    <div class="section-label reveal">Customer Love</div>
+                    <h2 class="section-title reveal reveal-delay-1">What People Are <em
+                            style="font-style:italic;color:var(--berry)">Saying</em></h2>
+                    <p class="section-sub reveal reveal-delay-2">Real words from real customers who've made L &amp; L
+                        their celebration destination.</p>
+                </div>
+                <div class="rating-badge reveal">
+                    <div class="rating-big">4.1</div>
+                    <div class="rating-stars-big"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star-half-stroke"></i></div>
+                    <div class="rating-count">980+ Google reviews</div>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">The cake was super delicious and the design matched perfectly with what I
+                        requested. Will definitely order again for every celebration!</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:var(--berry);">AK</div>
+                        <div>
+                            <div class="review-name">Anil Kumar</div>
+                            <div class="review-platform"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal reveal-delay-1">
+                    <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">The shawarma was loaded with tender meat and fresh vegetables. Highly
+                        recommended — best shawarma in Haripad without a doubt!</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:#065F46;">MR</div>
+                        <div>
+                            <div class="review-name">Mohammed Rashid</div>
+                            <div class="review-platform"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal reveal-delay-2">
+                    <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">Staff are very friendly and service is quick. Ordered a custom birthday cake
+                        and they nailed every detail. Amazing experience!</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:#7C3AED;">PN</div>
+                        <div>
+                            <div class="review-name">Priya Nair</div>
+                            <div class="review-platform"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card reveal reveal-delay-3">
+                    <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <div class="review-quote-icon"><i class="fa-solid fa-quote-left"></i></div>
+                    <p class="review-text">KitKat shake is absolutely amazing! Fresh cakes, great atmosphere, and the
+                        live cake making is something truly special. Love this place!</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background:var(--gold);color:var(--charcoal);">SV</div>
+                        <div>
+                            <div class="review-name">Sreelakshmi V</div>
+                            <div class="review-platform"><i class="fa-brands fa-google"></i> Google Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-label reveal">Our Gallery</div>
+            <h2 class="section-title reveal reveal-delay-1">A Peek Inside <em
+                    style="font-style:italic;color:var(--berry)">L &amp; L</em></h2>
+            <p class="section-sub reveal reveal-delay-2">From custom cakes to live kitchen moments — every corner tells
+                a story of craft and passion.</p>
+            <div class="gallery-grid reveal">
+                <div class="gallery-item"><img
+                        src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=900&q=80&auto=format&fit=crop"
+                        alt="Custom Birthday Cakes" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label"><i class="fa-solid fa-cake-candles"></i>
+                            Custom Birthday Cakes</span></div>
+                </div>
+                <div class="gallery-item"><img
+                        src="https://images.unsplash.com/photo-1611293388250-580b08c4a145?w=600&q=80&auto=format&fit=crop"
+                        alt="Live Cake Making" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label"><i class="fa-solid fa-eye"></i> Live Cake
+                            Making</span></div>
+                </div>
+                <div class="gallery-item"><img
+                        src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600&q=80&auto=format&fit=crop"
+                        alt="Fresh Bakery Counter" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label"><i class="fa-solid fa-bread-slice"></i>
+                            Fresh Bakery Counter</span></div>
+                </div>
+                <div class="gallery-item"><img
+                        src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=600&q=80&auto=format&fit=crop"
+                        alt="Milkshakes and Juices" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label"><i
+                                class="fa-solid fa-glass-water-droplet"></i> Milkshakes &amp; Juices</span></div>
+                </div>
+                <div class="gallery-item"><img
+                        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80&auto=format&fit=crop"
+                        alt="Shawarma Preparation" loading="lazy">
+                    <div class="gallery-overlay"><span class="gallery-label"><i class="fa-solid fa-fire-burner"></i>
+                            Shawarma Preparation</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ ORDER / GET IN TOUCH — REDESIGNED ══ -->
+    <div id="order">
+
+        <!-- Top banner -->
+        <div class="order-banner">
+            <div class="order-banner-inner">
+                <div class="section-label reveal" style="justify-content:center;">Get In Touch</div>
+                <h2 class="order-banner-title reveal reveal-delay-1">Ready to Place Your<br><em>Order?</em></h2>
+                <p class="order-banner-sub reveal reveal-delay-2">Call us, chat on WhatsApp, or come visit us in
+                    Haripad. We'd love to make your next celebration unforgettable.</p>
+            </div>
+        </div>
+
+        <!-- Floating action cards -->
+        <div class="order-cards-wrap">
+            <div class="order-cards">
+
+                <a href="tel:+917025685680" class="order-card reveal">
+                    <div class="order-card-icon call"><i class="fa-solid fa-phone"></i></div>
+                    <div class="order-card-label">Direct Call</div>
+                    <div class="order-card-title">Call Us Now</div>
+                    <div class="order-card-desc">Speak directly with our team to place an order, ask about custom cakes,
+                        or get delivery info.</div>
+                    <span class="order-card-btn call"><i class="fa-solid fa-phone"></i> +91 70256 85680</span>
+                </a>
+
+                <a href="https://wa.me/917025685680?text=Hi!%20I'd%20like%20to%20order%20a%20cake." target="_blank"
+                    rel="noopener" class="order-card reveal reveal-delay-1">
+                    <div class="order-card-icon wa"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="order-card-label">WhatsApp Order</div>
+                    <div class="order-card-title">Chat with Us</div>
+                    <div class="order-card-desc">Send us your cake design, flavour preferences, and delivery details —
+                        we'll handle the rest.</div>
+                    <span class="order-card-btn wa"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp</span>
+                </a>
+
+                <a href="https://maps.google.com/?q=L+and+L+Cake+Launch,+Haripad,+Kerala" target="_blank" rel="noopener"
+                    class="order-card reveal reveal-delay-2">
+                    <div class="order-card-icon maps"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="order-card-label">Visit Us</div>
+                    <div class="order-card-title">Find Our Store</div>
+                    <div class="order-card-desc">Stop by and experience our live cake making, browse the bakery, and
+                        pick up your order fresh.</div>
+                    <span class="order-card-btn maps"><i class="fa-solid fa-map"></i> Get Directions</span>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Info strip -->
+        <div class="order-info-strip">
+            <div class="order-info-strip-inner">
+                <div class="order-info-item">
+                    <div class="order-info-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <div class="order-info-item-label">Address</div>
+                        <div class="order-info-item-val">Haripad Town Rd, Haripad,<br>Kerala 690514, India</div>
+                    </div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-item-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <div class="order-info-item-label">Phone</div>
+                        <div class="order-info-item-val"><a href="tel:+917025685680">+91 70256 85680</a></div>
+                    </div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-item-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <div class="order-info-item-label">Opening Hours</div>
+                        <div class="order-info-item-val">Open Daily<br>Morning – Late Evening</div>
+                    </div>
+                </div>
+                <div class="order-info-item">
+                    <div class="order-info-item-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <div>
+                        <div class="order-info-item-label">Services</div>
+                        <div class="order-info-item-val">Dine-In · Kerbside Pickup<br>No-Contact Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end #order -->
+
+    <!-- MAP -->
+    <div class="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3937.557671631091!2d76.45812649999999!3d9.283754799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b061faf479ac657%3A0xd0db3650c93e0b86!2sL%20and%20L%20Cake%20Launch!5e0!3m2!1sen!2sin!4v1773642479446!5m2!1sen!2sin"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="L & L Cake Launch Location">
+        </iframe>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+<div class="footer-brand">
+    <img src="./index_files/logo.png" alt="L & L Cake Launch Logo" class="footer-logo">
+    <div>
+        <span class="en">L &amp; L Cake Launch</span>
+        <span class="ml">എൽ ആൻഡ് എൽ കേക്ക് ലോഞ്ച്</span>
+    </div>
+</div>
+                <p class="footer-tagline">"Making celebrations sweeter in Haripad." Your trusted local destination for
+                    cakes, bakery treats, shawarma, and refreshing drinks.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://wa.me/917025685680" class="social-btn" title="WhatsApp"><i
+                            class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-col-title">Quick Links</div>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Menu</a></li>
+                    <li><a href="#reviews"><i class="fa-solid fa-chevron-right"></i> Reviews</a></li>
+                    <li><a href="#gallery"><i class="fa-solid fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="#order"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Our Menu</div>
+                <ul class="footer-links">
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Celebration Cakes</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Custom Cakes</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Bakery Treats</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Shawarma</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Milkshakes</a></li>
+                    <li><a href="#menu"><i class="fa-solid fa-chevron-right"></i> Fresh Juices</a></li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-col-title">Contact</div>
+                <div class="footer-contact-row"><i class="fa-solid fa-location-dot"></i><span>Haripad Town Rd,
+                        Haripad,<br>Kerala 690514, India</span></div>
+                <div class="footer-contact-row"><i class="fa-solid fa-phone"></i><a href="tel:+917025685680"
+                        style="color:rgba(255,255,255,0.5);text-decoration:none;">+91 70256 85680</a></div>
+                <div class="footer-contact-row"><i class="fa-solid fa-star"></i><span>4.1 / 5 &middot; 980+ Reviews on
+                        Google</span></div>
+                <div class="footer-contact-row"><i class="fa-regular fa-clock"></i><span>Open Daily · Morning to Late
+                        Evening</span></div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 <span class="footer-gold">L &amp; L Cake Launch</span>. All rights reserved. Haripad, Kerala.
+            </p>
+            <p>Crafted with <i class="fa-solid fa-heart" style="color:var(--berry);"></i> for Haripad</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING CTA -->
+    <div class="floating-cta">
+        <a href="https://wa.me/917025685680?text=Hi!%20I'd%20like%20to%20order." target="_blank" rel="noopener"
+            class="float-btn float-whatsapp">
+            <i style="font-size: 1.5rem;" class="fa-brands fa-whatsapp"></i> 
+        </a>
+        <a href="tel:+917025685680" class="float-btn float-phone"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <script>
+        /* ── Preloader ── */
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 2400);
+        });
+
+        /* ── Nav ── */
+        function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+        function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+        document.addEventListener('click', e => {
+            const m = document.getElementById('mobileMenu'), h = document.getElementById('ham');
+            if (!m.contains(e.target) && !h.contains(e.target)) m.classList.remove('open');
+        });
+
+        /* ── Scroll reveal ── */
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        /* ── Menu tabs ── */
+        function filterMenu(cat, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('.menu-card').forEach(c => {
+                c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+            });
+        }
+
+        /* ── Nav shadow ── */
+        window.addEventListener('scroll', () => {
+            document.getElementById('mainNav').style.boxShadow =
+                window.scrollY > 30 ? '0 2px 24px rgba(0,0,0,0.09)' : 'none';
+        });
+    </script>
+</body>
+
+</html>
