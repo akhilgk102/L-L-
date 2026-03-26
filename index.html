@@ -25,6 +25,51 @@
 <meta name="twitter:description" content="Fresh cakes, bakery items, shawarma and shakes in Haripad. Order now!">
 <meta name="twitter:image" content="./index_files/logo.png">
     <style>
+
+        /* ═══ CUSTOM CURSOR ═══ */
+html {
+    scroll-behavior: auto; /* disable default */
+}
+
+body {
+    scroll-behavior: auto;
+    
+}
+
+/* ═══ CUSTOM CURSOR ═══ */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #B91C1C;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99999;
+}
+
+.cursor-ring {
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid rgba(185, 28, 28, 0.4);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 99998;
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+}
+
+/* Hover effect */
+a:hover ~ .cursor-ring,
+button:hover ~ .cursor-ring {
+    width: 50px;
+    height: 50px;
+}
         .footer-brand {
             display: flex;
             align-items: center;
@@ -1480,8 +1525,8 @@
         }
 
         .footer-col-title {
-            font-size: 0.72rem;
-            font-weight: 700;
+            font-size: 1rem;
+            font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.35);
@@ -1496,7 +1541,7 @@
         }
 
         .footer-links a {
-            font-size: 0.87rem;
+            font-size: 0.95rem;
             color: rgba(255, 255, 255, 0.5);
             text-decoration: none;
             transition: color 0.2s;
@@ -1506,7 +1551,7 @@
         }
 
         .footer-links a i {
-            font-size: 0.65rem;
+            font-size: 0.75rem;
             color: var(--berry);
             opacity: 0.7;
         }
@@ -1520,7 +1565,7 @@
             align-items: flex-start;
             gap: 12px;
             margin-bottom: 15px;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.5);
             line-height: 1.55;
         }
@@ -1546,7 +1591,7 @@
         }
 
         .footer-bottom p {
-            font-size: 0.8rem;
+            font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.22);
         }
 
@@ -1781,6 +1826,9 @@
             <div class="preloader-bar"></div>
         </div>
     </div> -->
+
+    <div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
 
     <!-- NAV -->
     <nav id="mainNav">
@@ -2386,6 +2434,52 @@
             document.getElementById('mainNav').style.boxShadow = window.scrollY > 30 ? '0 2px 24px rgba(0,0,0,0.09)' : 'none';
         });
     </script>
+
+    <script>
+const dot = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+// Move dot instantly
+document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + 'px';
+    dot.style.top = mouseY + 'px';
+});
+
+// Smooth ring animation
+function animate() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+
+    requestAnimationFrame(animate);
+}
+animate();
+
+// Hover effect (buttons & links)
+const hoverElements = document.querySelectorAll('a, button');
+
+hoverElements.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+        ring.style.width = '50px';
+        ring.style.height = '50px';
+        ring.style.opacity = '0.6';
+    });
+
+    el.addEventListener('mouseleave', () => {
+        ring.style.width = '36px';
+        ring.style.height = '36px';
+        ring.style.opacity = '1';
+    });
+});
+</script>
 </body>
 
 </html>
